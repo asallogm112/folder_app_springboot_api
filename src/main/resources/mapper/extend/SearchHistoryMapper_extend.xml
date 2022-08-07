@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chen.mapper.extend.SearchHistoryMapperExtend">
+
+  <select id="selectByUser_id" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from tb_search_history
+    where user_id = #{user_id} order by create_time desc limit 0,10
+  </select>
+
+  <select id="selectByDevice_id" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from tb_search_history
+    where device_id = #{device_id} order by create_time desc limit 0,10
+  </select>
+
+  <delete id="clearById" >
+    delete from tb_search_history
+    where user_id = #{user_id} or device_id = #{device_id}
+  </delete>
+
+  <delete id="deleteById" >
+    delete from tb_search_history
+    where (user_id = #{user_id} or device_id = #{device_id}) and id = #{id}
+  </delete>
+
+</mapper>

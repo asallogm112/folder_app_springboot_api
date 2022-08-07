@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chen.mapper.extend.ShoppingCartMapperExtend">
+
+	<select id="selectByUid"
+		resultType="com.chen.entity.extend.ShoppingCartExtend" >
+		select
+		<include refid="Base_Column_List" />
+		from tb_shopping_cart
+		where user_id = #{user_id,jdbcType=VARCHAR}
+	</select>
+
+	<select id="selectByCart_id_list"
+		resultType="com.chen.entity.extend.ShoppingCartExtend">
+		select
+		<include refid="Base_Column_List" />
+		from tb_shopping_cart
+		where user_id =#{user_id} and cart_id in
+
+		<foreach collection="cart_id_list" item="id" open="("
+			separator="," close=")">
+			#{id}
+		</foreach>
+
+	</select>
+
+	<select id="selectByUser_idGoods_id"
+		resultType="com.chen.entity.extend.ShoppingCartExtend">
+		select
+		<include refid="Base_Column_List" />
+		from tb_shopping_cart
+		where user_id = #{user_id,jdbcType=VARCHAR} and
+		goods_id = #{goods_id,jdbcType=VARCHAR}
+	</select>
+
+	<update id="updateByCartIdSelective"
+		parameterType="com.chen.entity.ShoppingCart">
+		update tb_shopping_cart
+		<set>
+			<if test="count != null">
+				count = #{count,jdbcType=INTEGER},
+			</if>
+			<if test="add_price != null">
+				add_price = #{add_price,jdbcType=VARCHAR},
+			</if>
+			<if test="create_time != null">
+				create_time = #{create_time,jdbcType=TIMESTAMP},
+			</if>
+			<if test="update_time != null">
+				update_time = #{update_time,jdbcType=TIMESTAMP},
+			</if>
+			<if test="update_timestamp != null">
+				update_timestamp = #{update_timestamp,jdbcType=INTEGER},
+			</if>
+			<if test="sku_price_id != null">
+				sku_price_id = #{sku_price_id,jdbcType=VARCHAR},
+			</if>
+			<if test="sku_combine != null">
+				sku_combine = #{sku_combine,jdbcType=VARCHAR},
+			</if>
+		</set>
+		where cart_id = #{cart_id,jdbcType=VARCHAR}
+	</update>
+
+</mapper>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chen.mapper.extend.UserMapperExtend">
+
+    <select id="selectByUser_Id" parameterType="java.lang.String"
+            resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from tb_user
+        where user_id = #{user_id,jdbcType=VARCHAR} or open_id = #{user_id,jdbcType=VARCHAR}
+    </select>
+
+
+    <select id="selectByPhone" parameterType="java.lang.String"
+            resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from tb_user
+        where phone = #{phone,jdbcType=VARCHAR}
+    </select>
+
+
+    <update id="updateSelectiveBy_id" parameterType="com.chen.entity.User">
+        update tb_user
+        <set>
+            <if test="password != null">
+                password = #{password,jdbcType=VARCHAR},
+            </if>
+            <if test="nickname != null">
+                nickname = #{nickname,jdbcType=VARCHAR},
+            </if>
+            <if test="phone != null">
+                phone = #{phone,jdbcType=VARCHAR},
+            </if>
+            <if test="gender != null">
+                gender = #{gender,jdbcType=INTEGER},
+            </if>
+            <if test="avatar_id != null">
+                avatar_id = #{avatar_id,jdbcType=VARCHAR},
+            </if>
+            <if test="birthday != null">
+                birthday = #{birthday,jdbcType=VARCHAR},
+            </if>
+            <if test="city != null">
+                city = #{city,jdbcType=VARCHAR},
+            </if>
+            <if test="city_id != null">
+                city_id = #{city_id,jdbcType=VARCHAR},
+            </if>
+            <if test="job != null">
+                job = #{job,jdbcType=VARCHAR},
+            </if>
+            <if test="signature != null">
+                signature = #{signature,jdbcType=VARCHAR},
+            </if>
+            <if test="os != null">
+                os = #{os,jdbcType=VARCHAR},
+            </if>
+            <if test="open_id != null">
+                open_id = #{open_id,jdbcType=VARCHAR},
+            </if>
+            <if test="device_id != null">
+                device_id = #{device_id,jdbcType=VARCHAR},
+            </if>
+            <if test="register_ip != null">
+                register_ip = #{register_ip,jdbcType=VARCHAR},
+            </if>
+            <if test="last_login_ip != null">
+                last_login_ip = #{last_login_ip,jdbcType=VARCHAR},
+            </if>
+            <if test="push_token != null">
+                push_token = #{push_token,jdbcType=VARCHAR},
+            </if>
+            <if test="create_time != null">
+                create_time = #{create_time,jdbcType=TIMESTAMP},
+            </if>
+            <if test="create_timestamp != null">
+                create_timestamp = #{create_timestamp,jdbcType=INTEGER},
+            </if>
+            <if test="update_time != null">
+                update_time = #{update_time,jdbcType=TIMESTAMP},
+            </if>
+            <if test="update_timestamp != null">
+                update_timestamp = #{update_timestamp,jdbcType=VARCHAR},
+            </if>
+        </set>
+        where user_id = #{user_id}
+    </update>
+
+</mapper>

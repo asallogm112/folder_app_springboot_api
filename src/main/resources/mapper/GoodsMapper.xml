@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chen.mapper.extend.GoodsMapperExtend">
+  <resultMap id="BaseResultMap" type="com.chen.entity.extend.GoodsExtend">
+    <id column="id" jdbcType="INTEGER" property="id" />
+    <result column="goods_id" jdbcType="VARCHAR" property="goods_id" />
+    <result column="shop_id" jdbcType="VARCHAR" property="shop_id" />
+    <result column="title" jdbcType="VARCHAR" property="title" />
+    <result column="price" jdbcType="VARCHAR" property="price" />
+    <result column="unit" jdbcType="VARCHAR" property="unit" />
+    <result column="stock" jdbcType="VARCHAR" property="stock" />
+    <result column="cover_id" jdbcType="VARCHAR" property="cover_id" />
+    <result column="banner_id" jdbcType="VARCHAR" property="banner_id" />
+    <result column="detail_image_id" jdbcType="VARCHAR" property="detail_image_id" />
+    <result column="video_id" jdbcType="VARCHAR" property="video_id" />
+    <result column="category_id" jdbcType="VARCHAR" property="category_id" />
+    <result column="comment_id" jdbcType="VARCHAR" property="comment_id" />
+    <result column="search_keywords" jdbcType="VARCHAR" property="search_keywords" />
+    <result column="sticker_label" jdbcType="VARCHAR" property="sticker_label" />
+    <result column="can_buy" jdbcType="INTEGER" property="can_buy" />
+    <result column="sticky_on_top" jdbcType="INTEGER" property="sticky_on_top" />
+    <result column="detail_vc_type" jdbcType="INTEGER" property="detail_vc_type" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="create_time" />
+    <result column="create_timestamp" jdbcType="INTEGER" property="create_timestamp" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="update_time" />
+    <result column="update_timestamp" jdbcType="INTEGER" property="update_timestamp" />
+    <result column="status" jdbcType="INTEGER" property="status" />
+    <result column="progress" jdbcType="INTEGER" property="progress" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, goods_id, shop_id, title, price, unit, stock, cover_id, banner_id, detail_image_id, 
+    video_id, category_id, comment_id, search_keywords, sticker_label, can_buy, sticky_on_top, 
+    detail_vc_type, create_time, create_timestamp, update_time, update_timestamp, status, 
+    progress
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from tb_goods
+    where id = #{id,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from tb_goods
+    where id = #{id,jdbcType=INTEGER}
+  </delete>
+  <insert id="insert" parameterType="com.chen.entity.Goods">
+    <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Integer">
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into tb_goods (goods_id, shop_id, title, 
+      price, unit, stock, 
+      cover_id, banner_id, detail_image_id, 
+      video_id, category_id, comment_id, 
+      search_keywords, sticker_label, can_buy, 
+      sticky_on_top, detail_vc_type, create_time, 
+      create_timestamp, update_time, update_timestamp, 
+      status, progress)
+    values (#{goods_id,jdbcType=VARCHAR}, #{shop_id,jdbcType=VARCHAR}, #{title,jdbcType=VARCHAR}, 
+      #{price,jdbcType=VARCHAR}, #{unit,jdbcType=VARCHAR}, #{stock,jdbcType=VARCHAR}, 
+      #{cover_id,jdbcType=VARCHAR}, #{banner_id,jdbcType=VARCHAR}, #{detail_image_id,jdbcType=VARCHAR}, 
+      #{video_id,jdbcType=VARCHAR}, #{category_id,jdbcType=VARCHAR}, #{comment_id,jdbcType=VARCHAR}, 
+      #{search_keywords,jdbcType=VARCHAR}, #{sticker_label,jdbcType=VARCHAR}, #{can_buy,jdbcType=INTEGER}, 
+      #{sticky_on_top,jdbcType=INTEGER}, #{detail_vc_type,jdbcType=INTEGER}, #{create_time,jdbcType=TIMESTAMP}, 
+      #{create_timestamp,jdbcType=INTEGER}, #{update_time,jdbcType=TIMESTAMP}, #{update_timestamp,jdbcType=INTEGER}, 
+      #{status,jdbcType=INTEGER}, #{progress,jdbcType=INTEGER})
+  </insert>
+  <insert id="insertSelective" parameterType="com.chen.entity.Goods">
+    <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Integer">
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into tb_goods
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="goods_id != null">
+        goods_id,
+      </if>
+      <if test="shop_id != null">
+        shop_id,
+      </if>
+      <if test="title != null">
+        title,
+      </if>
+      <if test="price != null">
+        price,
+      </if>
+      <if test="unit != null">
+        unit,
+      </if>
+      <if test="stock != null">
+        stock,
+      </if>
+      <if test="cover_id != null">
+        cover_id,
+      </if>
+      <if test="banner_id != null">
+        banner_id,
+      </if>
+      <if test="detail_image_id != null">
+        detail_image_id,
+      </if>
+      <if test="video_id != null">
+        video_id,
+      </if>
+      <if test="category_id != null">
+        category_id,
+      </if>
+      <if test="comment_id != null">
+        comment_id,
+      </if>
+      <if test="search_keywords != null">
+        search_keywords,
+      </if>
+      <if test="sticker_label != null">
+        sticker_label,
+      </if>
+      <if test="can_buy != null">
+        can_buy,
+      </if>
+      <if test="sticky_on_top != null">
+        sticky_on_top,
+      </if>
+      <if test="detail_vc_type != null">
+        detail_vc_type,
+      </if>
+      <if test="create_time != null">
+        create_time,
+      </if>
+      <if test="create_timestamp != null">
+        create_timestamp,
+      </if>
+      <if test="update_time != null">
+        update_time,
+      </if>
+      <if test="update_timestamp != null">
+        update_timestamp,
+      </if>
+      <if test="status != null">
+        status,
+      </if>
+      <if test="progress != null">
+        progress,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="goods_id != null">
+        #{goods_id,jdbcType=VARCHAR},
+      </if>
+      <if test="shop_id != null">
+        #{shop_id,jdbcType=VARCHAR},
+      </if>
+      <if test="title != null">
+        #{title,jdbcType=VARCHAR},
+      </if>
+      <if test="price != null">
+        #{price,jdbcType=VARCHAR},
+      </if>
+      <if test="unit != null">
+        #{unit,jdbcType=VARCHAR},
+      </if>
+      <if test="stock != null">
+        #{stock,jdbcType=VARCHAR},
+      </if>
+      <if test="cover_id != null">
+        #{cover_id,jdbcType=VARCHAR},
+      </if>
+      <if test="banner_id != null">
+        #{banner_id,jdbcType=VARCHAR},
+      </if>
+      <if test="detail_image_id != null">
+        #{detail_image_id,jdbcType=VARCHAR},
+      </if>
+      <if test="video_id != null">
+        #{video_id,jdbcType=VARCHAR},
+      </if>
+      <if test="category_id != null">
+        #{category_id,jdbcType=VARCHAR},
+      </if>
+      <if test="comment_id != null">
+        #{comment_id,jdbcType=VARCHAR},
+      </if>
+      <if test="search_keywords != null">
+        #{search_keywords,jdbcType=VARCHAR},
+      </if>
+      <if test="sticker_label != null">
+        #{sticker_label,jdbcType=VARCHAR},
+      </if>
+      <if test="can_buy != null">
+        #{can_buy,jdbcType=INTEGER},
+      </if>
+      <if test="sticky_on_top != null">
+        #{sticky_on_top,jdbcType=INTEGER},
+      </if>
+      <if test="detail_vc_type != null">
+        #{detail_vc_type,jdbcType=INTEGER},
+      </if>
+      <if test="create_time != null">
+        #{create_time,jdbcType=TIMESTAMP},
+      </if>
+      <if test="create_timestamp != null">
+        #{create_timestamp,jdbcType=INTEGER},
+      </if>
+      <if test="update_time != null">
+        #{update_time,jdbcType=TIMESTAMP},
+      </if>
+      <if test="update_timestamp != null">
+        #{update_timestamp,jdbcType=INTEGER},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="progress != null">
+        #{progress,jdbcType=INTEGER},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chen.entity.Goods">
+    update tb_goods
+    <set>
+      <if test="goods_id != null">
+        goods_id = #{goods_id,jdbcType=VARCHAR},
+      </if>
+      <if test="shop_id != null">
+        shop_id = #{shop_id,jdbcType=VARCHAR},
+      </if>
+      <if test="title != null">
+        title = #{title,jdbcType=VARCHAR},
+      </if>
+      <if test="price != null">
+        price = #{price,jdbcType=VARCHAR},
+      </if>
+      <if test="unit != null">
+        unit = #{unit,jdbcType=VARCHAR},
+      </if>
+      <if test="stock != null">
+        stock = #{stock,jdbcType=VARCHAR},
+      </if>
+      <if test="cover_id != null">
+        cover_id = #{cover_id,jdbcType=VARCHAR},
+      </if>
+      <if test="banner_id != null">
+        banner_id = #{banner_id,jdbcType=VARCHAR},
+      </if>
+      <if test="detail_image_id != null">
+        detail_image_id = #{detail_image_id,jdbcType=VARCHAR},
+      </if>
+      <if test="video_id != null">
+        video_id = #{video_id,jdbcType=VARCHAR},
+      </if>
+      <if test="category_id != null">
+        category_id = #{category_id,jdbcType=VARCHAR},
+      </if>
+      <if test="comment_id != null">
+        comment_id = #{comment_id,jdbcType=VARCHAR},
+      </if>
+      <if test="search_keywords != null">
+        search_keywords = #{search_keywords,jdbcType=VARCHAR},
+      </if>
+      <if test="sticker_label != null">
+        sticker_label = #{sticker_label,jdbcType=VARCHAR},
+      </if>
+      <if test="can_buy != null">
+        can_buy = #{can_buy,jdbcType=INTEGER},
+      </if>
+      <if test="sticky_on_top != null">
+        sticky_on_top = #{sticky_on_top,jdbcType=INTEGER},
+      </if>
+      <if test="detail_vc_type != null">
+        detail_vc_type = #{detail_vc_type,jdbcType=INTEGER},
+      </if>
+      <if test="create_time != null">
+        create_time = #{create_time,jdbcType=TIMESTAMP},
+      </if>
+      <if test="create_timestamp != null">
+        create_timestamp = #{create_timestamp,jdbcType=INTEGER},
+      </if>
+      <if test="update_time != null">
+        update_time = #{update_time,jdbcType=TIMESTAMP},
+      </if>
+      <if test="update_timestamp != null">
+        update_timestamp = #{update_timestamp,jdbcType=INTEGER},
+      </if>
+      <if test="status != null">
+        status = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="progress != null">
+        progress = #{progress,jdbcType=INTEGER},
+      </if>
+    </set>
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chen.entity.Goods">
+    update tb_goods
+    set goods_id = #{goods_id,jdbcType=VARCHAR},
+      shop_id = #{shop_id,jdbcType=VARCHAR},
+      title = #{title,jdbcType=VARCHAR},
+      price = #{price,jdbcType=VARCHAR},
+      unit = #{unit,jdbcType=VARCHAR},
+      stock = #{stock,jdbcType=VARCHAR},
+      cover_id = #{cover_id,jdbcType=VARCHAR},
+      banner_id = #{banner_id,jdbcType=VARCHAR},
+      detail_image_id = #{detail_image_id,jdbcType=VARCHAR},
+      video_id = #{video_id,jdbcType=VARCHAR},
+      category_id = #{category_id,jdbcType=VARCHAR},
+      comment_id = #{comment_id,jdbcType=VARCHAR},
+      search_keywords = #{search_keywords,jdbcType=VARCHAR},
+      sticker_label = #{sticker_label,jdbcType=VARCHAR},
+      can_buy = #{can_buy,jdbcType=INTEGER},
+      sticky_on_top = #{sticky_on_top,jdbcType=INTEGER},
+      detail_vc_type = #{detail_vc_type,jdbcType=INTEGER},
+      create_time = #{create_time,jdbcType=TIMESTAMP},
+      create_timestamp = #{create_timestamp,jdbcType=INTEGER},
+      update_time = #{update_time,jdbcType=TIMESTAMP},
+      update_timestamp = #{update_timestamp,jdbcType=INTEGER},
+      status = #{status,jdbcType=INTEGER},
+      progress = #{progress,jdbcType=INTEGER}
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+</mapper>

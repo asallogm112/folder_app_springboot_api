@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chen.mapper.extend.ShopMapperExtend">
+
+	<select id="selectShopBy_id" resultMap="BaseResultMap">
+		select
+		<include refid="Base_Column_List" />
+		from tb_shop
+		where shop_id = #{id} or user_id = #{id}
+	</select>
+
+	<select id="is_shop" resultType="java.lang.Integer">
+		select id
+		from tb_shop
+		where
+		shop_id = #{shop_or_user_id} or user_id = #{shop_or_user_id}
+	</select>
+
+	<update id="updateSelectiveBy_id"
+		parameterType="com.chen.entity.Shop">
+		update tb_shop
+
+		<set>
+			<if test="banner_id != null">
+				banner_id = #{banner_id,jdbcType=VARCHAR},
+			</if>
+			<if test="video_id != null">
+				video_id = #{video_id,jdbcType=VARCHAR},
+			</if>
+			<if test="bulletin_id != null">
+				bulletin_id = #{bulletin_id,jdbcType=VARCHAR},
+			</if>
+			<if test="avatar_id != null">
+				avatar_id = #{avatar_id,jdbcType=VARCHAR},
+			</if>
+			<if test="license_id != null">
+				license_id = #{license_id,jdbcType=VARCHAR},
+			</if>
+			<if test="name != null">
+				name = #{name,jdbcType=VARCHAR},
+			</if>
+			<if test="brand != null">
+				brand = #{brand,jdbcType=VARCHAR},
+			</if>
+			<if test="tags != null">
+				tags = #{tags,jdbcType=VARCHAR},
+			</if>
+			<if test="phone != null">
+				phone = #{phone,jdbcType=VARCHAR},
+			</if>
+			<if test="introduce != null">
+				introduce = #{introduce,jdbcType=VARCHAR},
+			</if>
+			<if test="bulletin_text != null">
+				bulletin_text = #{bulletin_text,jdbcType=VARCHAR},
+			</if>
+			<if test="business_hours != null">
+				business_hours = #{business_hours,jdbcType=VARCHAR},
+			</if>
+			<if test="province_id != null">
+				province_id = #{province_id,jdbcType=VARCHAR},
+			</if>
+			<if test="province != null">
+				province = #{province,jdbcType=VARCHAR},
+			</if>
+			<if test="city_id != null">
+				city_id = #{city_id,jdbcType=VARCHAR},
+			</if>
+			<if test="city != null">
+				city = #{city,jdbcType=VARCHAR},
+			</if>
+			<if test="area_id != null">
+				area_id = #{area_id,jdbcType=VARCHAR},
+			</if>
+			<if test="area != null">
+				area = #{area,jdbcType=VARCHAR},
+			</if>
+			<if test="address != null">
+				address = #{address,jdbcType=VARCHAR},
+			</if>
+			<if test="latitude != null">
+				latitude = #{latitude,jdbcType=DOUBLE},
+			</if>
+			<if test="longitude != null">
+				longitude = #{longitude,jdbcType=DOUBLE},
+			</if>
+			<if test="keywords != null">
+				keywords = #{keywords,jdbcType=VARCHAR},
+			</if>
+			<if test="num_code != null">
+				num_code = #{num_code,jdbcType=VARCHAR},
+			</if>
+			<if test="first_letters != null">
+				first_letters = #{first_letters,jdbcType=VARCHAR},
+			</if>
+			<if test="full_letters != null">
+				full_letters = #{full_letters,jdbcType=VARCHAR},
+			</if>
+			<if test="theme_color != null">
+				theme_color = #{theme_color,jdbcType=VARCHAR},
+			</if>
+			<if test="theme_gradient_url != null">
+				theme_gradient_url = #{theme_gradient_url,jdbcType=VARCHAR},
+			</if>
+			<if test="create_time != null">
+				create_time = #{create_time,jdbcType=TIMESTAMP},
+			</if>
+			<if test="create_timestamp != null">
+				create_timestamp = #{create_timestamp,jdbcType=INTEGER},
+			</if>
+			<if test="update_time != null">
+				update_time = #{update_time,jdbcType=TIMESTAMP},
+			</if>
+			<if test="update_timestamp != null">
+				update_timestamp = #{update_timestamp,jdbcType=INTEGER},
+			</if>
+			<if test="status != null">
+				status = #{status,jdbcType=INTEGER},
+			</if>
+		</set>
+
+		where shop_id = #{shop_id} or user_id = #{user_id}
+	</update>
+</mapper>

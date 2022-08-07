@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chen.mapper.extend.ShoppingCartMapperExtend">
+  <resultMap id="BaseResultMap" type="com.chen.entity.ShoppingCart">
+    <id column="id" jdbcType="INTEGER" property="id" />
+    <result column="cart_id" jdbcType="VARCHAR" property="cart_id" />
+    <result column="user_id" jdbcType="VARCHAR" property="user_id" />
+    <result column="shop_id" jdbcType="VARCHAR" property="shop_id" />
+    <result column="goods_id" jdbcType="VARCHAR" property="goods_id" />
+    <result column="count" jdbcType="INTEGER" property="count" />
+    <result column="sku_combine" jdbcType="VARCHAR" property="sku_combine" />
+    <result column="add_price" jdbcType="VARCHAR" property="add_price" />
+    <result column="sku_price_id" jdbcType="VARCHAR" property="sku_price_id" />
+    <result column="unit" jdbcType="VARCHAR" property="unit" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="create_time" />
+    <result column="create_timestamp" jdbcType="INTEGER" property="create_timestamp" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="update_time" />
+    <result column="update_timestamp" jdbcType="INTEGER" property="update_timestamp" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, cart_id, user_id, shop_id, goods_id, count, sku_combine, add_price, sku_price_id, 
+    unit, create_time, create_timestamp, update_time, update_timestamp
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from tb_shopping_cart
+    where id = #{id,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from tb_shopping_cart
+    where id = #{id,jdbcType=INTEGER}
+  </delete>
+  <insert id="insert" parameterType="com.chen.entity.ShoppingCart">
+    <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Integer">
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into tb_shopping_cart (cart_id, user_id, shop_id, 
+      goods_id, count, sku_combine, 
+      add_price, sku_price_id, unit, 
+      create_time, create_timestamp, update_time, 
+      update_timestamp)
+    values (#{cart_id,jdbcType=VARCHAR}, #{user_id,jdbcType=VARCHAR}, #{shop_id,jdbcType=VARCHAR}, 
+      #{goods_id,jdbcType=VARCHAR}, #{count,jdbcType=INTEGER}, #{sku_combine,jdbcType=VARCHAR}, 
+      #{add_price,jdbcType=VARCHAR}, #{sku_price_id,jdbcType=VARCHAR}, #{unit,jdbcType=VARCHAR}, 
+      #{create_time,jdbcType=TIMESTAMP}, #{create_timestamp,jdbcType=INTEGER}, #{update_time,jdbcType=TIMESTAMP}, 
+      #{update_timestamp,jdbcType=INTEGER})
+  </insert>
+  <insert id="insertSelective" parameterType="com.chen.entity.ShoppingCart">
+    <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Integer">
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into tb_shopping_cart
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="cart_id != null">
+        cart_id,
+      </if>
+      <if test="user_id != null">
+        user_id,
+      </if>
+      <if test="shop_id != null">
+        shop_id,
+      </if>
+      <if test="goods_id != null">
+        goods_id,
+      </if>
+      <if test="count != null">
+        count,
+      </if>
+      <if test="sku_combine != null">
+        sku_combine,
+      </if>
+      <if test="add_price != null">
+        add_price,
+      </if>
+      <if test="sku_price_id != null">
+        sku_price_id,
+      </if>
+      <if test="unit != null">
+        unit,
+      </if>
+      <if test="create_time != null">
+        create_time,
+      </if>
+      <if test="create_timestamp != null">
+        create_timestamp,
+      </if>
+      <if test="update_time != null">
+        update_time,
+      </if>
+      <if test="update_timestamp != null">
+        update_timestamp,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="cart_id != null">
+        #{cart_id,jdbcType=VARCHAR},
+      </if>
+      <if test="user_id != null">
+        #{user_id,jdbcType=VARCHAR},
+      </if>
+      <if test="shop_id != null">
+        #{shop_id,jdbcType=VARCHAR},
+      </if>
+      <if test="goods_id != null">
+        #{goods_id,jdbcType=VARCHAR},
+      </if>
+      <if test="count != null">
+        #{count,jdbcType=INTEGER},
+      </if>
+      <if test="sku_combine != null">
+        #{sku_combine,jdbcType=VARCHAR},
+      </if>
+      <if test="add_price != null">
+        #{add_price,jdbcType=VARCHAR},
+      </if>
+      <if test="sku_price_id != null">
+        #{sku_price_id,jdbcType=VARCHAR},
+      </if>
+      <if test="unit != null">
+        #{unit,jdbcType=VARCHAR},
+      </if>
+      <if test="create_time != null">
+        #{create_time,jdbcType=TIMESTAMP},
+      </if>
+      <if test="create_timestamp != null">
+        #{create_timestamp,jdbcType=INTEGER},
+      </if>
+      <if test="update_time != null">
+        #{update_time,jdbcType=TIMESTAMP},
+      </if>
+      <if test="update_timestamp != null">
+        #{update_timestamp,jdbcType=INTEGER},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chen.entity.ShoppingCart">
+    update tb_shopping_cart
+    <set>
+      <if test="cart_id != null">
+        cart_id = #{cart_id,jdbcType=VARCHAR},
+      </if>
+      <if test="user_id != null">
+        user_id = #{user_id,jdbcType=VARCHAR},
+      </if>
+      <if test="shop_id != null">
+        shop_id = #{shop_id,jdbcType=VARCHAR},
+      </if>
+      <if test="goods_id != null">
+        goods_id = #{goods_id,jdbcType=VARCHAR},
+      </if>
+      <if test="count != null">
+        count = #{count,jdbcType=INTEGER},
+      </if>
+      <if test="sku_combine != null">
+        sku_combine = #{sku_combine,jdbcType=VARCHAR},
+      </if>
+      <if test="add_price != null">
+        add_price = #{add_price,jdbcType=VARCHAR},
+      </if>
+      <if test="sku_price_id != null">
+        sku_price_id = #{sku_price_id,jdbcType=VARCHAR},
+      </if>
+      <if test="unit != null">
+        unit = #{unit,jdbcType=VARCHAR},
+      </if>
+      <if test="create_time != null">
+        create_time = #{create_time,jdbcType=TIMESTAMP},
+      </if>
+      <if test="create_timestamp != null">
+        create_timestamp = #{create_timestamp,jdbcType=INTEGER},
+      </if>
+      <if test="update_time != null">
+        update_time = #{update_time,jdbcType=TIMESTAMP},
+      </if>
+      <if test="update_timestamp != null">
+        update_timestamp = #{update_timestamp,jdbcType=INTEGER},
+      </if>
+    </set>
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chen.entity.ShoppingCart">
+    update tb_shopping_cart
+    set cart_id = #{cart_id,jdbcType=VARCHAR},
+      user_id = #{user_id,jdbcType=VARCHAR},
+      shop_id = #{shop_id,jdbcType=VARCHAR},
+      goods_id = #{goods_id,jdbcType=VARCHAR},
+      count = #{count,jdbcType=INTEGER},
+      sku_combine = #{sku_combine,jdbcType=VARCHAR},
+      add_price = #{add_price,jdbcType=VARCHAR},
+      sku_price_id = #{sku_price_id,jdbcType=VARCHAR},
+      unit = #{unit,jdbcType=VARCHAR},
+      create_time = #{create_time,jdbcType=TIMESTAMP},
+      create_timestamp = #{create_timestamp,jdbcType=INTEGER},
+      update_time = #{update_time,jdbcType=TIMESTAMP},
+      update_timestamp = #{update_timestamp,jdbcType=INTEGER}
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+</mapper>

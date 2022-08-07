@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chen.mapper.extend.SkuPriceMapperExtend">
+
+    <insert id="insertBatch">
+
+        insert into tb_sku_price (goods_id, price, stock, sku_combine) values
+
+        <foreach collection="list" index="index" item="item"
+                 separator=",">
+
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                #{item.goods_id,jdbcType=VARCHAR},
+                #{item.price,jdbcType=DOUBLE},
+                #{item.stock,jdbcType=INTEGER},
+                #{item.sku_combine,jdbcType=VARCHAR},
+            </trim>
+        </foreach>
+
+    </insert>
+
+
+    <select id="selectByGoods_id" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from tb_sku_price
+        where goods_id = #{goods_id}
+    </select>
+
+    <delete id="deleteByGoods_id">
+
+        delete from tb_sku_price where goods_id = #{goods_id}
+
+    </delete>
+</mapper>

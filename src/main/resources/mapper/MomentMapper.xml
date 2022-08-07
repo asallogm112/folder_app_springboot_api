@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chen.mapper.extend.MomentMapperExtend">
+  <resultMap id="BaseResultMap" type="com.chen.entity.Moment">
+    <id column="id" jdbcType="INTEGER" property="id" />
+    <result column="moment_id" jdbcType="VARCHAR" property="moment_id" />
+    <result column="user_id" jdbcType="VARCHAR" property="user_id" />
+    <result column="image_id" jdbcType="VARCHAR" property="image_id" />
+    <result column="video_id" jdbcType="VARCHAR" property="video_id" />
+    <result column="vr_id" jdbcType="VARCHAR" property="vr_id" />
+    <result column="title" jdbcType="VARCHAR" property="title" />
+    <result column="location" jdbcType="VARCHAR" property="location" />
+    <result column="latitude" jdbcType="DOUBLE" property="latitude" />
+    <result column="longitude" jdbcType="DOUBLE" property="longitude" />
+    <result column="sticky_on_top" jdbcType="INTEGER" property="sticky_on_top" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="create_time" />
+    <result column="create_timestamp" jdbcType="INTEGER" property="create_timestamp" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="update_time" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, moment_id, user_id, image_id, video_id, vr_id, title, location, latitude, longitude, 
+    sticky_on_top, create_time, create_timestamp, update_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from tb_moment
+    where id = #{id,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from tb_moment
+    where id = #{id,jdbcType=INTEGER}
+  </delete>
+  <insert id="insert" parameterType="com.chen.entity.Moment">
+    <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Integer">
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into tb_moment (moment_id, user_id, image_id, 
+      video_id, vr_id, title, 
+      location, latitude, longitude, 
+      sticky_on_top, create_time, create_timestamp, 
+      update_time)
+    values (#{moment_id,jdbcType=VARCHAR}, #{user_id,jdbcType=VARCHAR}, #{image_id,jdbcType=VARCHAR}, 
+      #{video_id,jdbcType=VARCHAR}, #{vr_id,jdbcType=VARCHAR}, #{title,jdbcType=VARCHAR}, 
+      #{location,jdbcType=VARCHAR}, #{latitude,jdbcType=DOUBLE}, #{longitude,jdbcType=DOUBLE}, 
+      #{sticky_on_top,jdbcType=INTEGER}, #{create_time,jdbcType=TIMESTAMP}, #{create_timestamp,jdbcType=INTEGER}, 
+      #{update_time,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" parameterType="com.chen.entity.Moment">
+    <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Integer">
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into tb_moment
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="moment_id != null">
+        moment_id,
+      </if>
+      <if test="user_id != null">
+        user_id,
+      </if>
+      <if test="image_id != null">
+        image_id,
+      </if>
+      <if test="video_id != null">
+        video_id,
+      </if>
+      <if test="vr_id != null">
+        vr_id,
+      </if>
+      <if test="title != null">
+        title,
+      </if>
+      <if test="location != null">
+        location,
+      </if>
+      <if test="latitude != null">
+        latitude,
+      </if>
+      <if test="longitude != null">
+        longitude,
+      </if>
+      <if test="sticky_on_top != null">
+        sticky_on_top,
+      </if>
+      <if test="create_time != null">
+        create_time,
+      </if>
+      <if test="create_timestamp != null">
+        create_timestamp,
+      </if>
+      <if test="update_time != null">
+        update_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="moment_id != null">
+        #{moment_id,jdbcType=VARCHAR},
+      </if>
+      <if test="user_id != null">
+        #{user_id,jdbcType=VARCHAR},
+      </if>
+      <if test="image_id != null">
+        #{image_id,jdbcType=VARCHAR},
+      </if>
+      <if test="video_id != null">
+        #{video_id,jdbcType=VARCHAR},
+      </if>
+      <if test="vr_id != null">
+        #{vr_id,jdbcType=VARCHAR},
+      </if>
+      <if test="title != null">
+        #{title,jdbcType=VARCHAR},
+      </if>
+      <if test="location != null">
+        #{location,jdbcType=VARCHAR},
+      </if>
+      <if test="latitude != null">
+        #{latitude,jdbcType=DOUBLE},
+      </if>
+      <if test="longitude != null">
+        #{longitude,jdbcType=DOUBLE},
+      </if>
+      <if test="sticky_on_top != null">
+        #{sticky_on_top,jdbcType=INTEGER},
+      </if>
+      <if test="create_time != null">
+        #{create_time,jdbcType=TIMESTAMP},
+      </if>
+      <if test="create_timestamp != null">
+        #{create_timestamp,jdbcType=INTEGER},
+      </if>
+      <if test="update_time != null">
+        #{update_time,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chen.entity.Moment">
+    update tb_moment
+    <set>
+      <if test="moment_id != null">
+        moment_id = #{moment_id,jdbcType=VARCHAR},
+      </if>
+      <if test="user_id != null">
+        user_id = #{user_id,jdbcType=VARCHAR},
+      </if>
+      <if test="image_id != null">
+        image_id = #{image_id,jdbcType=VARCHAR},
+      </if>
+      <if test="video_id != null">
+        video_id = #{video_id,jdbcType=VARCHAR},
+      </if>
+      <if test="vr_id != null">
+        vr_id = #{vr_id,jdbcType=VARCHAR},
+      </if>
+      <if test="title != null">
+        title = #{title,jdbcType=VARCHAR},
+      </if>
+      <if test="location != null">
+        location = #{location,jdbcType=VARCHAR},
+      </if>
+      <if test="latitude != null">
+        latitude = #{latitude,jdbcType=DOUBLE},
+      </if>
+      <if test="longitude != null">
+        longitude = #{longitude,jdbcType=DOUBLE},
+      </if>
+      <if test="sticky_on_top != null">
+        sticky_on_top = #{sticky_on_top,jdbcType=INTEGER},
+      </if>
+      <if test="create_time != null">
+        create_time = #{create_time,jdbcType=TIMESTAMP},
+      </if>
+      <if test="create_timestamp != null">
+        create_timestamp = #{create_timestamp,jdbcType=INTEGER},
+      </if>
+      <if test="update_time != null">
+        update_time = #{update_time,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chen.entity.Moment">
+    update tb_moment
+    set moment_id = #{moment_id,jdbcType=VARCHAR},
+      user_id = #{user_id,jdbcType=VARCHAR},
+      image_id = #{image_id,jdbcType=VARCHAR},
+      video_id = #{video_id,jdbcType=VARCHAR},
+      vr_id = #{vr_id,jdbcType=VARCHAR},
+      title = #{title,jdbcType=VARCHAR},
+      location = #{location,jdbcType=VARCHAR},
+      latitude = #{latitude,jdbcType=DOUBLE},
+      longitude = #{longitude,jdbcType=DOUBLE},
+      sticky_on_top = #{sticky_on_top,jdbcType=INTEGER},
+      create_time = #{create_time,jdbcType=TIMESTAMP},
+      create_timestamp = #{create_timestamp,jdbcType=INTEGER},
+      update_time = #{update_time,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+</mapper>

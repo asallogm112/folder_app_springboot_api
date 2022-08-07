@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chen.mapper.ReportMapper">
+  <resultMap id="BaseResultMap" type="com.chen.entity.Report">
+    <id column="id" jdbcType="INTEGER" property="id" />
+    <result column="user_id" jdbcType="VARCHAR" property="user_id" />
+    <result column="report_user_id" jdbcType="VARCHAR" property="report_user_id" />
+    <result column="report_comment_id" jdbcType="VARCHAR" property="report_comment_id" />
+    <result column="report_moment_id" jdbcType="VARCHAR" property="report_moment_id" />
+    <result column="content" jdbcType="VARCHAR" property="content" />
+    <result column="phone" jdbcType="VARCHAR" property="phone" />
+    <result column="image_id" jdbcType="VARCHAR" property="image_id" />
+    <result column="audio_id" jdbcType="VARCHAR" property="audio_id" />
+    <result column="reply_content" jdbcType="VARCHAR" property="reply_content" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="create_time" />
+    <result column="create_timestamp" jdbcType="INTEGER" property="create_timestamp" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="update_time" />
+    <result column="handled" jdbcType="INTEGER" property="handled" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, user_id, report_user_id, report_comment_id, report_moment_id, content, phone, 
+    image_id, audio_id, reply_content, create_time, create_timestamp, update_time, handled
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from tb_report
+    where id = #{id,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from tb_report
+    where id = #{id,jdbcType=INTEGER}
+  </delete>
+  <insert id="insert" parameterType="com.chen.entity.Report">
+    <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Integer">
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into tb_report (user_id, report_user_id, report_comment_id, 
+      report_moment_id, content, phone, 
+      image_id, audio_id, reply_content, 
+      create_time, create_timestamp, update_time, 
+      handled)
+    values (#{user_id,jdbcType=VARCHAR}, #{report_user_id,jdbcType=VARCHAR}, #{report_comment_id,jdbcType=VARCHAR}, 
+      #{report_moment_id,jdbcType=VARCHAR}, #{content,jdbcType=VARCHAR}, #{phone,jdbcType=VARCHAR}, 
+      #{image_id,jdbcType=VARCHAR}, #{audio_id,jdbcType=VARCHAR}, #{reply_content,jdbcType=VARCHAR}, 
+      #{create_time,jdbcType=TIMESTAMP}, #{create_timestamp,jdbcType=INTEGER}, #{update_time,jdbcType=TIMESTAMP}, 
+      #{handled,jdbcType=INTEGER})
+  </insert>
+  <insert id="insertSelective" parameterType="com.chen.entity.Report">
+    <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Integer">
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into tb_report
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="user_id != null">
+        user_id,
+      </if>
+      <if test="report_user_id != null">
+        report_user_id,
+      </if>
+      <if test="report_comment_id != null">
+        report_comment_id,
+      </if>
+      <if test="report_moment_id != null">
+        report_moment_id,
+      </if>
+      <if test="content != null">
+        content,
+      </if>
+      <if test="phone != null">
+        phone,
+      </if>
+      <if test="image_id != null">
+        image_id,
+      </if>
+      <if test="audio_id != null">
+        audio_id,
+      </if>
+      <if test="reply_content != null">
+        reply_content,
+      </if>
+      <if test="create_time != null">
+        create_time,
+      </if>
+      <if test="create_timestamp != null">
+        create_timestamp,
+      </if>
+      <if test="update_time != null">
+        update_time,
+      </if>
+      <if test="handled != null">
+        handled,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="user_id != null">
+        #{user_id,jdbcType=VARCHAR},
+      </if>
+      <if test="report_user_id != null">
+        #{report_user_id,jdbcType=VARCHAR},
+      </if>
+      <if test="report_comment_id != null">
+        #{report_comment_id,jdbcType=VARCHAR},
+      </if>
+      <if test="report_moment_id != null">
+        #{report_moment_id,jdbcType=VARCHAR},
+      </if>
+      <if test="content != null">
+        #{content,jdbcType=VARCHAR},
+      </if>
+      <if test="phone != null">
+        #{phone,jdbcType=VARCHAR},
+      </if>
+      <if test="image_id != null">
+        #{image_id,jdbcType=VARCHAR},
+      </if>
+      <if test="audio_id != null">
+        #{audio_id,jdbcType=VARCHAR},
+      </if>
+      <if test="reply_content != null">
+        #{reply_content,jdbcType=VARCHAR},
+      </if>
+      <if test="create_time != null">
+        #{create_time,jdbcType=TIMESTAMP},
+      </if>
+      <if test="create_timestamp != null">
+        #{create_timestamp,jdbcType=INTEGER},
+      </if>
+      <if test="update_time != null">
+        #{update_time,jdbcType=TIMESTAMP},
+      </if>
+      <if test="handled != null">
+        #{handled,jdbcType=INTEGER},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chen.entity.Report">
+    update tb_report
+    <set>
+      <if test="user_id != null">
+        user_id = #{user_id,jdbcType=VARCHAR},
+      </if>
+      <if test="report_user_id != null">
+        report_user_id = #{report_user_id,jdbcType=VARCHAR},
+      </if>
+      <if test="report_comment_id != null">
+        report_comment_id = #{report_comment_id,jdbcType=VARCHAR},
+      </if>
+      <if test="report_moment_id != null">
+        report_moment_id = #{report_moment_id,jdbcType=VARCHAR},
+      </if>
+      <if test="content != null">
+        content = #{content,jdbcType=VARCHAR},
+      </if>
+      <if test="phone != null">
+        phone = #{phone,jdbcType=VARCHAR},
+      </if>
+      <if test="image_id != null">
+        image_id = #{image_id,jdbcType=VARCHAR},
+      </if>
+      <if test="audio_id != null">
+        audio_id = #{audio_id,jdbcType=VARCHAR},
+      </if>
+      <if test="reply_content != null">
+        reply_content = #{reply_content,jdbcType=VARCHAR},
+      </if>
+      <if test="create_time != null">
+        create_time = #{create_time,jdbcType=TIMESTAMP},
+      </if>
+      <if test="create_timestamp != null">
+        create_timestamp = #{create_timestamp,jdbcType=INTEGER},
+      </if>
+      <if test="update_time != null">
+        update_time = #{update_time,jdbcType=TIMESTAMP},
+      </if>
+      <if test="handled != null">
+        handled = #{handled,jdbcType=INTEGER},
+      </if>
+    </set>
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chen.entity.Report">
+    update tb_report
+    set user_id = #{user_id,jdbcType=VARCHAR},
+      report_user_id = #{report_user_id,jdbcType=VARCHAR},
+      report_comment_id = #{report_comment_id,jdbcType=VARCHAR},
+      report_moment_id = #{report_moment_id,jdbcType=VARCHAR},
+      content = #{content,jdbcType=VARCHAR},
+      phone = #{phone,jdbcType=VARCHAR},
+      image_id = #{image_id,jdbcType=VARCHAR},
+      audio_id = #{audio_id,jdbcType=VARCHAR},
+      reply_content = #{reply_content,jdbcType=VARCHAR},
+      create_time = #{create_time,jdbcType=TIMESTAMP},
+      create_timestamp = #{create_timestamp,jdbcType=INTEGER},
+      update_time = #{update_time,jdbcType=TIMESTAMP},
+      handled = #{handled,jdbcType=INTEGER}
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+</mapper>

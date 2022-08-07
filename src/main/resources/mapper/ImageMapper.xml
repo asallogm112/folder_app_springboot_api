@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chen.mapper.extend.ImageMapperExtend">
+  <resultMap id="BaseResultMap" type="com.chen.entity.Image">
+    <id column="id" jdbcType="INTEGER" property="id" />
+    <result column="image_id" jdbcType="VARCHAR" property="image_id" />
+    <result column="image_title" jdbcType="VARCHAR" property="image_title" />
+
+    <result column="image_url_small" jdbcType="VARCHAR" property="image_url_small" />
+    <result column="image_url_large" jdbcType="VARCHAR" property="image_url_large" />
+
+    <result column="video_url_hd" jdbcType="VARCHAR" property="video_url_hd" />
+    <result column="video_url_fhd" jdbcType="VARCHAR" property="video_url_fhd" />
+
+    <result column="image_width" jdbcType="INTEGER" property="image_width" />
+    <result column="image_height" jdbcType="INTEGER" property="image_height" />
+    <result column="is_vr" jdbcType="INTEGER" property="is_vr" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="create_time" />
+    <result column="create_timestamp" jdbcType="INTEGER" property="create_timestamp" />
+
+<!--    <result column="video_uri" jdbcType="VARCHAR" property="video_uri" />-->
+<!--    <result column="user_id" jdbcType="VARCHAR" property="user_id" />-->
+<!--    <result column="image_uri" jdbcType="VARCHAR" property="image_uri" />-->
+<!--    <result column="url_prefix_host" jdbcType="VARCHAR" property="url_prefix_host" />-->
+<!--    <result column="url_suffix_small" jdbcType="VARCHAR" property="url_suffix_small" />-->
+<!--    <result column="url_suffix_large" jdbcType="VARCHAR" property="url_suffix_large" />-->
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, image_id, image_title,image_width, image_height, is_vr, create_time, create_timestamp
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from tb_image
+    where id = #{id,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from tb_image
+    where id = #{id,jdbcType=INTEGER}
+  </delete>
+  <insert id="insert" parameterType="com.chen.entity.Image">
+    <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Integer">
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into tb_image (image_id, user_id, image_title, 
+      image_uri, image_url_small, image_url_large, 
+      video_uri, video_url_hd, video_url_fhd, 
+      image_width, image_height, is_vr, 
+      create_time, create_timestamp, url_prefix_host, 
+      url_suffix_small, url_suffix_large)
+    values (#{image_id,jdbcType=VARCHAR}, #{user_id,jdbcType=VARCHAR}, #{image_title,jdbcType=VARCHAR}, 
+      #{image_uri,jdbcType=VARCHAR}, #{image_url_small,jdbcType=VARCHAR}, #{image_url_large,jdbcType=VARCHAR}, 
+      #{video_uri,jdbcType=VARCHAR}, #{video_url_hd,jdbcType=VARCHAR}, #{video_url_fhd,jdbcType=VARCHAR}, 
+      #{image_width,jdbcType=INTEGER}, #{image_height,jdbcType=INTEGER}, #{is_vr,jdbcType=INTEGER}, 
+      #{create_time,jdbcType=TIMESTAMP}, #{create_timestamp,jdbcType=INTEGER}, #{url_prefix_host,jdbcType=VARCHAR}, 
+      #{url_suffix_small,jdbcType=VARCHAR}, #{url_suffix_large,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.chen.entity.Image">
+    <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Integer">
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into tb_image
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="image_id != null">
+        image_id,
+      </if>
+      <if test="user_id != null">
+        user_id,
+      </if>
+      <if test="image_title != null">
+        image_title,
+      </if>
+      <if test="image_uri != null">
+        image_uri,
+      </if>
+      <if test="image_url_small != null">
+        image_url_small,
+      </if>
+      <if test="image_url_large != null">
+        image_url_large,
+      </if>
+      <if test="video_uri != null">
+        video_uri,
+      </if>
+      <if test="video_url_hd != null">
+        video_url_hd,
+      </if>
+      <if test="video_url_fhd != null">
+        video_url_fhd,
+      </if>
+      <if test="image_width != null">
+        image_width,
+      </if>
+      <if test="image_height != null">
+        image_height,
+      </if>
+      <if test="is_vr != null">
+        is_vr,
+      </if>
+      <if test="create_time != null">
+        create_time,
+      </if>
+      <if test="create_timestamp != null">
+        create_timestamp,
+      </if>
+      <if test="url_prefix_host != null">
+        url_prefix_host,
+      </if>
+      <if test="url_suffix_small != null">
+        url_suffix_small,
+      </if>
+      <if test="url_suffix_large != null">
+        url_suffix_large,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="image_id != null">
+        #{image_id,jdbcType=VARCHAR},
+      </if>
+      <if test="user_id != null">
+        #{user_id,jdbcType=VARCHAR},
+      </if>
+      <if test="image_title != null">
+        #{image_title,jdbcType=VARCHAR},
+      </if>
+      <if test="image_uri != null">
+        #{image_uri,jdbcType=VARCHAR},
+      </if>
+      <if test="image_url_small != null">
+        #{image_url_small,jdbcType=VARCHAR},
+      </if>
+      <if test="image_url_large != null">
+        #{image_url_large,jdbcType=VARCHAR},
+      </if>
+      <if test="video_uri != null">
+        #{video_uri,jdbcType=VARCHAR},
+      </if>
+      <if test="video_url_hd != null">
+        #{video_url_hd,jdbcType=VARCHAR},
+      </if>
+      <if test="video_url_fhd != null">
+        #{video_url_fhd,jdbcType=VARCHAR},
+      </if>
+      <if test="image_width != null">
+        #{image_width,jdbcType=INTEGER},
+      </if>
+      <if test="image_height != null">
+        #{image_height,jdbcType=INTEGER},
+      </if>
+      <if test="is_vr != null">
+        #{is_vr,jdbcType=INTEGER},
+      </if>
+      <if test="create_time != null">
+        #{create_time,jdbcType=TIMESTAMP},
+      </if>
+      <if test="create_timestamp != null">
+        #{create_timestamp,jdbcType=INTEGER},
+      </if>
+      <if test="url_prefix_host != null">
+        #{url_prefix_host,jdbcType=VARCHAR},
+      </if>
+      <if test="url_suffix_small != null">
+        #{url_suffix_small,jdbcType=VARCHAR},
+      </if>
+      <if test="url_suffix_large != null">
+        #{url_suffix_large,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chen.entity.Image">
+    update tb_image
+    <set>
+      <if test="image_id != null">
+        image_id = #{image_id,jdbcType=VARCHAR},
+      </if>
+      <if test="user_id != null">
+        user_id = #{user_id,jdbcType=VARCHAR},
+      </if>
+      <if test="image_title != null">
+        image_title = #{image_title,jdbcType=VARCHAR},
+      </if>
+      <if test="image_uri != null">
+        image_uri = #{image_uri,jdbcType=VARCHAR},
+      </if>
+      <if test="image_url_small != null">
+        image_url_small = #{image_url_small,jdbcType=VARCHAR},
+      </if>
+      <if test="image_url_large != null">
+        image_url_large = #{image_url_large,jdbcType=VARCHAR},
+      </if>
+      <if test="video_uri != null">
+        video_uri = #{video_uri,jdbcType=VARCHAR},
+      </if>
+      <if test="video_url_hd != null">
+        video_url_hd = #{video_url_hd,jdbcType=VARCHAR},
+      </if>
+      <if test="video_url_fhd != null">
+        video_url_fhd = #{video_url_fhd,jdbcType=VARCHAR},
+      </if>
+      <if test="image_width != null">
+        image_width = #{image_width,jdbcType=INTEGER},
+      </if>
+      <if test="image_height != null">
+        image_height = #{image_height,jdbcType=INTEGER},
+      </if>
+      <if test="is_vr != null">
+        is_vr = #{is_vr,jdbcType=INTEGER},
+      </if>
+      <if test="create_time != null">
+        create_time = #{create_time,jdbcType=TIMESTAMP},
+      </if>
+      <if test="create_timestamp != null">
+        create_timestamp = #{create_timestamp,jdbcType=INTEGER},
+      </if>
+      <if test="url_prefix_host != null">
+        url_prefix_host = #{url_prefix_host,jdbcType=VARCHAR},
+      </if>
+      <if test="url_suffix_small != null">
+        url_suffix_small = #{url_suffix_small,jdbcType=VARCHAR},
+      </if>
+      <if test="url_suffix_large != null">
+        url_suffix_large = #{url_suffix_large,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chen.entity.Image">
+    update tb_image
+    set image_id = #{image_id,jdbcType=VARCHAR},
+      user_id = #{user_id,jdbcType=VARCHAR},
+      image_title = #{image_title,jdbcType=VARCHAR},
+      image_uri = #{image_uri,jdbcType=VARCHAR},
+      image_url_small = #{image_url_small,jdbcType=VARCHAR},
+      image_url_large = #{image_url_large,jdbcType=VARCHAR},
+      video_uri = #{video_uri,jdbcType=VARCHAR},
+      video_url_hd = #{video_url_hd,jdbcType=VARCHAR},
+      video_url_fhd = #{video_url_fhd,jdbcType=VARCHAR},
+      image_width = #{image_width,jdbcType=INTEGER},
+      image_height = #{image_height,jdbcType=INTEGER},
+      is_vr = #{is_vr,jdbcType=INTEGER},
+      create_time = #{create_time,jdbcType=TIMESTAMP},
+      create_timestamp = #{create_timestamp,jdbcType=INTEGER},
+      url_prefix_host = #{url_prefix_host,jdbcType=VARCHAR},
+      url_suffix_small = #{url_suffix_small,jdbcType=VARCHAR},
+      url_suffix_large = #{url_suffix_large,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+</mapper>
