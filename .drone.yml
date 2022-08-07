@@ -1,0 +1,66 @@
+kind: pipeline
+type: docker
+name: pipeline_qwe
+
+steps:
+- name: mvn package
+  image: maven
+  volumes:
+  - name: mvn_settings
+    path: /root/.m2/ 
+  commands:   
+   - mvn clean package -DskipTests=true 
+
+- name: remove image layer
+  image: appleboy/drone-ssh
+  settings:
+    host: 124.71.159.95
+    username: root
+    password: asa112llo.l 
+    port: 22
+    script:  
+      - docker rmi -f asallo/app_web   
+
+- name: docker  
+  image: plugins/docker
+  settings: 
+#     registry: registry.cn-qingdao.aliyuncs.com
+#     username: 旅行梦想陈
+    username: asallo
+    password: asa112llo
+#     repo: registry.cn-qingdao.aliyuncs.com/asallo/app_web
+    repo: asallo/app_web
+    dockerfile: ./Dockerfile
+    no_cache: true
+    pull_image: false
+    compress: true
+    mirror: https://ha1yx48h.mirror.aliyuncs.com 
+       
+- name: ssh_cmd
+  image: appleboy/drone-ssh
+  settings:
+    host: 124.71.159.95
+    username: root
+    password: asa112llo.l 
+    port: 22
+    script: 
+      - docker rm -f app_web
+      - docker rmi -f app_web  
+      - docker run -itd --rm --name app_web -p 1111:80  asallo/app_web
+#       - docker logs app_web
+   
+- name: notice
+  image: clem109/drone-wechat
+  settings:
+    corpid: wwa5227aa993f17c36
+    corp_secret: TL0OS_OoNpXVAO4hUk8iYadb8vOLIe-H_Iqkfy1Lb8Y
+    agent_id: 1000002
+    title: ${DRONE_REPO_NAME}
+    description: "${DRONE_BUILD_NUMBER} : ${DRONE_BUILD_STATUS} .  see here : ${DRONE_BUILD_LINK} "
+    btn_txt: anniuss
+    msg_url: ${DRONE_BUILD_LINK}
+    
+volumes:
+- name: mvn_settings
+  host: 
+    path: /root/
