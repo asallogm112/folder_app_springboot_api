@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chen.mapper.extend.LivestreamMapperExtend">
+  <resultMap id="BaseResultMap" type="com.chen.entity.extend.LivestreamExtend">
+    <id column="id" jdbcType="INTEGER" property="id" />
+    <result column="live_id" jdbcType="VARCHAR" property="live_id" />
+    <result column="user_id" jdbcType="VARCHAR" property="user_id" />
+    <result column="client_ip" jdbcType="VARCHAR" property="client_ip" />
+    <result column="client_id" jdbcType="VARCHAR" property="client_id" />
+    <result column="server_id" jdbcType="VARCHAR" property="server_id" />
+    <result column="group_id" jdbcType="VARCHAR" property="group_id" />
+    <result column="title" jdbcType="VARCHAR" property="title" />
+    <result column="cover_id" jdbcType="VARCHAR" property="cover_id" />
+    <result column="action" jdbcType="VARCHAR" property="action" />
+    <result column="host" jdbcType="VARCHAR" property="host" />
+    <result column="app" jdbcType="VARCHAR" property="app" />
+    <result column="stream" jdbcType="VARCHAR" property="stream" />
+    <result column="vhost" jdbcType="VARCHAR" property="vhost" />
+    <result column="tc_url" jdbcType="VARCHAR" property="tc_url" />
+    <result column="page_url" jdbcType="VARCHAR" property="page_url" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="create_time" />
+    <result column="create_timestamp" jdbcType="INTEGER" property="create_timestamp" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="update_time" />
+    <result column="update_timestamp" jdbcType="INTEGER" property="update_timestamp" />
+    <result column="is_living" jdbcType="INTEGER" property="is_living" />
+    <result column="is_recommend" jdbcType="INTEGER" property="is_recommend" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, live_id, user_id, client_ip, client_id, server_id, group_id, title, cover_id, 
+    action, host, app, stream, vhost, tc_url, page_url, create_time, create_timestamp, 
+    update_time, update_timestamp, is_living, is_recommend
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from tb_livestream
+    where id = #{id,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from tb_livestream
+    where id = #{id,jdbcType=INTEGER}
+  </delete>
+  <insert id="insert" parameterType="com.chen.entity.Livestream">
+    <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Integer">
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into tb_livestream (live_id, user_id, client_ip, 
+      client_id, server_id, group_id, 
+      title, cover_id, action, 
+      host, app, stream, 
+      vhost, tc_url, page_url, 
+      create_time, create_timestamp, update_time, 
+      update_timestamp, is_living, is_recommend
+      )
+    values (#{live_id,jdbcType=VARCHAR}, #{user_id,jdbcType=VARCHAR}, #{client_ip,jdbcType=VARCHAR}, 
+      #{client_id,jdbcType=VARCHAR}, #{server_id,jdbcType=VARCHAR}, #{group_id,jdbcType=VARCHAR}, 
+      #{title,jdbcType=VARCHAR}, #{cover_id,jdbcType=VARCHAR}, #{action,jdbcType=VARCHAR}, 
+      #{host,jdbcType=VARCHAR}, #{app,jdbcType=VARCHAR}, #{stream,jdbcType=VARCHAR}, 
+      #{vhost,jdbcType=VARCHAR}, #{tc_url,jdbcType=VARCHAR}, #{page_url,jdbcType=VARCHAR}, 
+      #{create_time,jdbcType=TIMESTAMP}, #{create_timestamp,jdbcType=INTEGER}, #{update_time,jdbcType=TIMESTAMP}, 
+      #{update_timestamp,jdbcType=INTEGER}, #{is_living,jdbcType=INTEGER}, #{is_recommend,jdbcType=INTEGER}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.chen.entity.Livestream">
+    <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Integer">
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into tb_livestream
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="live_id != null">
+        live_id,
+      </if>
+      <if test="user_id != null">
+        user_id,
+      </if>
+      <if test="client_ip != null">
+        client_ip,
+      </if>
+      <if test="client_id != null">
+        client_id,
+      </if>
+      <if test="server_id != null">
+        server_id,
+      </if>
+      <if test="group_id != null">
+        group_id,
+      </if>
+      <if test="title != null">
+        title,
+      </if>
+      <if test="cover_id != null">
+        cover_id,
+      </if>
+      <if test="action != null">
+        action,
+      </if>
+      <if test="host != null">
+        host,
+      </if>
+      <if test="app != null">
+        app,
+      </if>
+      <if test="stream != null">
+        stream,
+      </if>
+      <if test="vhost != null">
+        vhost,
+      </if>
+      <if test="tc_url != null">
+        tc_url,
+      </if>
+      <if test="page_url != null">
+        page_url,
+      </if>
+      <if test="create_time != null">
+        create_time,
+      </if>
+      <if test="create_timestamp != null">
+        create_timestamp,
+      </if>
+      <if test="update_time != null">
+        update_time,
+      </if>
+      <if test="update_timestamp != null">
+        update_timestamp,
+      </if>
+      <if test="is_living != null">
+        is_living,
+      </if>
+      <if test="is_recommend != null">
+        is_recommend,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="live_id != null">
+        #{live_id,jdbcType=VARCHAR},
+      </if>
+      <if test="user_id != null">
+        #{user_id,jdbcType=VARCHAR},
+      </if>
+      <if test="client_ip != null">
+        #{client_ip,jdbcType=VARCHAR},
+      </if>
+      <if test="client_id != null">
+        #{client_id,jdbcType=VARCHAR},
+      </if>
+      <if test="server_id != null">
+        #{server_id,jdbcType=VARCHAR},
+      </if>
+      <if test="group_id != null">
+        #{group_id,jdbcType=VARCHAR},
+      </if>
+      <if test="title != null">
+        #{title,jdbcType=VARCHAR},
+      </if>
+      <if test="cover_id != null">
+        #{cover_id,jdbcType=VARCHAR},
+      </if>
+      <if test="action != null">
+        #{action,jdbcType=VARCHAR},
+      </if>
+      <if test="host != null">
+        #{host,jdbcType=VARCHAR},
+      </if>
+      <if test="app != null">
+        #{app,jdbcType=VARCHAR},
+      </if>
+      <if test="stream != null">
+        #{stream,jdbcType=VARCHAR},
+      </if>
+      <if test="vhost != null">
+        #{vhost,jdbcType=VARCHAR},
+      </if>
+      <if test="tc_url != null">
+        #{tc_url,jdbcType=VARCHAR},
+      </if>
+      <if test="page_url != null">
+        #{page_url,jdbcType=VARCHAR},
+      </if>
+      <if test="create_time != null">
+        #{create_time,jdbcType=TIMESTAMP},
+      </if>
+      <if test="create_timestamp != null">
+        #{create_timestamp,jdbcType=INTEGER},
+      </if>
+      <if test="update_time != null">
+        #{update_time,jdbcType=TIMESTAMP},
+      </if>
+      <if test="update_timestamp != null">
+        #{update_timestamp,jdbcType=INTEGER},
+      </if>
+      <if test="is_living != null">
+        #{is_living,jdbcType=INTEGER},
+      </if>
+      <if test="is_recommend != null">
+        #{is_recommend,jdbcType=INTEGER},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chen.entity.Livestream">
+    update tb_livestream
+    <set>
+      <if test="live_id != null">
+        live_id = #{live_id,jdbcType=VARCHAR},
+      </if>
+      <if test="user_id != null">
+        user_id = #{user_id,jdbcType=VARCHAR},
+      </if>
+      <if test="client_ip != null">
+        client_ip = #{client_ip,jdbcType=VARCHAR},
+      </if>
+      <if test="client_id != null">
+        client_id = #{client_id,jdbcType=VARCHAR},
+      </if>
+      <if test="server_id != null">
+        server_id = #{server_id,jdbcType=VARCHAR},
+      </if>
+      <if test="group_id != null">
+        group_id = #{group_id,jdbcType=VARCHAR},
+      </if>
+      <if test="title != null">
+        title = #{title,jdbcType=VARCHAR},
+      </if>
+      <if test="cover_id != null">
+        cover_id = #{cover_id,jdbcType=VARCHAR},
+      </if>
+      <if test="action != null">
+        action = #{action,jdbcType=VARCHAR},
+      </if>
+      <if test="host != null">
+        host = #{host,jdbcType=VARCHAR},
+      </if>
+      <if test="app != null">
+        app = #{app,jdbcType=VARCHAR},
+      </if>
+      <if test="stream != null">
+        stream = #{stream,jdbcType=VARCHAR},
+      </if>
+      <if test="vhost != null">
+        vhost = #{vhost,jdbcType=VARCHAR},
+      </if>
+      <if test="tc_url != null">
+        tc_url = #{tc_url,jdbcType=VARCHAR},
+      </if>
+      <if test="page_url != null">
+        page_url = #{page_url,jdbcType=VARCHAR},
+      </if>
+      <if test="create_time != null">
+        create_time = #{create_time,jdbcType=TIMESTAMP},
+      </if>
+      <if test="create_timestamp != null">
+        create_timestamp = #{create_timestamp,jdbcType=INTEGER},
+      </if>
+      <if test="update_time != null">
+        update_time = #{update_time,jdbcType=TIMESTAMP},
+      </if>
+      <if test="update_timestamp != null">
+        update_timestamp = #{update_timestamp,jdbcType=INTEGER},
+      </if>
+      <if test="is_living != null">
+        is_living = #{is_living,jdbcType=INTEGER},
+      </if>
+      <if test="is_recommend != null">
+        is_recommend = #{is_recommend,jdbcType=INTEGER},
+      </if>
+    </set>
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chen.entity.Livestream">
+    update tb_livestream
+    set live_id = #{live_id,jdbcType=VARCHAR},
+      user_id = #{user_id,jdbcType=VARCHAR},
+      client_ip = #{client_ip,jdbcType=VARCHAR},
+      client_id = #{client_id,jdbcType=VARCHAR},
+      server_id = #{server_id,jdbcType=VARCHAR},
+      group_id = #{group_id,jdbcType=VARCHAR},
+      title = #{title,jdbcType=VARCHAR},
+      cover_id = #{cover_id,jdbcType=VARCHAR},
+      action = #{action,jdbcType=VARCHAR},
+      host = #{host,jdbcType=VARCHAR},
+      app = #{app,jdbcType=VARCHAR},
+      stream = #{stream,jdbcType=VARCHAR},
+      vhost = #{vhost,jdbcType=VARCHAR},
+      tc_url = #{tc_url,jdbcType=VARCHAR},
+      page_url = #{page_url,jdbcType=VARCHAR},
+      create_time = #{create_time,jdbcType=TIMESTAMP},
+      create_timestamp = #{create_timestamp,jdbcType=INTEGER},
+      update_time = #{update_time,jdbcType=TIMESTAMP},
+      update_timestamp = #{update_timestamp,jdbcType=INTEGER},
+      is_living = #{is_living,jdbcType=INTEGER},
+      is_recommend = #{is_recommend,jdbcType=INTEGER}
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+</mapper>

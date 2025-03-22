@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chen.mapper.extend.MomentCommentMapperExtend">
+  <resultMap id="BaseResultMap" type="com.chen.entity.extend.MomentCommentExtend">
+    <id column="id" jdbcType="INTEGER" property="id" />
+    <result column="comment_id" jdbcType="VARCHAR" property="comment_id" />
+    <result column="moment_id" jdbcType="VARCHAR" property="moment_id" />
+    <result column="user_id" jdbcType="VARCHAR" property="user_id" />
+    <result column="comment" jdbcType="VARCHAR" property="comment" />
+    <result column="me_digged" jdbcType="INTEGER" property="me_digged" />
+    <result column="reply_total" jdbcType="INTEGER" property="reply_total" />
+    <result column="reply_to_cid" jdbcType="VARCHAR" property="reply_to_cid" />
+    <result column="reply_to_uid" jdbcType="VARCHAR" property="reply_to_uid" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="create_time" />
+    <result column="create_timestamp" jdbcType="INTEGER" property="create_timestamp" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="update_time" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, comment_id, moment_id, user_id, comment, me_digged, reply_total, reply_to_cid, 
+    reply_to_uid, create_time, create_timestamp, update_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from tb_moment_comment
+    where id = #{id,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from tb_moment_comment
+    where id = #{id,jdbcType=INTEGER}
+  </delete>
+  <insert id="insert" parameterType="com.chen.entity.MomentComment">
+    <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Integer">
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into tb_moment_comment (comment_id, moment_id, user_id, 
+      comment, me_digged, reply_total, 
+      reply_to_cid, reply_to_uid, create_time, 
+      create_timestamp, update_time)
+    values (#{comment_id,jdbcType=VARCHAR}, #{moment_id,jdbcType=VARCHAR}, #{user_id,jdbcType=VARCHAR}, 
+      #{comment,jdbcType=VARCHAR}, #{me_digged,jdbcType=INTEGER}, #{reply_total,jdbcType=INTEGER}, 
+      #{reply_to_cid,jdbcType=VARCHAR}, #{reply_to_uid,jdbcType=VARCHAR}, #{create_time,jdbcType=TIMESTAMP}, 
+      #{create_timestamp,jdbcType=INTEGER}, #{update_time,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" parameterType="com.chen.entity.MomentComment">
+    <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Integer">
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into tb_moment_comment
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="comment_id != null">
+        comment_id,
+      </if>
+      <if test="moment_id != null">
+        moment_id,
+      </if>
+      <if test="user_id != null">
+        user_id,
+      </if>
+      <if test="comment != null">
+        comment,
+      </if>
+      <if test="me_digged != null">
+        me_digged,
+      </if>
+      <if test="reply_total != null">
+        reply_total,
+      </if>
+      <if test="reply_to_cid != null">
+        reply_to_cid,
+      </if>
+      <if test="reply_to_uid != null">
+        reply_to_uid,
+      </if>
+      <if test="create_time != null">
+        create_time,
+      </if>
+      <if test="create_timestamp != null">
+        create_timestamp,
+      </if>
+      <if test="update_time != null">
+        update_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="comment_id != null">
+        #{comment_id,jdbcType=VARCHAR},
+      </if>
+      <if test="moment_id != null">
+        #{moment_id,jdbcType=VARCHAR},
+      </if>
+      <if test="user_id != null">
+        #{user_id,jdbcType=VARCHAR},
+      </if>
+      <if test="comment != null">
+        #{comment,jdbcType=VARCHAR},
+      </if>
+      <if test="me_digged != null">
+        #{me_digged,jdbcType=INTEGER},
+      </if>
+      <if test="reply_total != null">
+        #{reply_total,jdbcType=INTEGER},
+      </if>
+      <if test="reply_to_cid != null">
+        #{reply_to_cid,jdbcType=VARCHAR},
+      </if>
+      <if test="reply_to_uid != null">
+        #{reply_to_uid,jdbcType=VARCHAR},
+      </if>
+      <if test="create_time != null">
+        #{create_time,jdbcType=TIMESTAMP},
+      </if>
+      <if test="create_timestamp != null">
+        #{create_timestamp,jdbcType=INTEGER},
+      </if>
+      <if test="update_time != null">
+        #{update_time,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chen.entity.MomentComment">
+    update tb_moment_comment
+    <set>
+      <if test="comment_id != null">
+        comment_id = #{comment_id,jdbcType=VARCHAR},
+      </if>
+      <if test="moment_id != null">
+        moment_id = #{moment_id,jdbcType=VARCHAR},
+      </if>
+      <if test="user_id != null">
+        user_id = #{user_id,jdbcType=VARCHAR},
+      </if>
+      <if test="comment != null">
+        comment = #{comment,jdbcType=VARCHAR},
+      </if>
+      <if test="me_digged != null">
+        me_digged = #{me_digged,jdbcType=INTEGER},
+      </if>
+      <if test="reply_total != null">
+        reply_total = #{reply_total,jdbcType=INTEGER},
+      </if>
+      <if test="reply_to_cid != null">
+        reply_to_cid = #{reply_to_cid,jdbcType=VARCHAR},
+      </if>
+      <if test="reply_to_uid != null">
+        reply_to_uid = #{reply_to_uid,jdbcType=VARCHAR},
+      </if>
+      <if test="create_time != null">
+        create_time = #{create_time,jdbcType=TIMESTAMP},
+      </if>
+      <if test="create_timestamp != null">
+        create_timestamp = #{create_timestamp,jdbcType=INTEGER},
+      </if>
+      <if test="update_time != null">
+        update_time = #{update_time,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chen.entity.MomentComment">
+    update tb_moment_comment
+    set comment_id = #{comment_id,jdbcType=VARCHAR},
+      moment_id = #{moment_id,jdbcType=VARCHAR},
+      user_id = #{user_id,jdbcType=VARCHAR},
+      comment = #{comment,jdbcType=VARCHAR},
+      me_digged = #{me_digged,jdbcType=INTEGER},
+      reply_total = #{reply_total,jdbcType=INTEGER},
+      reply_to_cid = #{reply_to_cid,jdbcType=VARCHAR},
+      reply_to_uid = #{reply_to_uid,jdbcType=VARCHAR},
+      create_time = #{create_time,jdbcType=TIMESTAMP},
+      create_timestamp = #{create_timestamp,jdbcType=INTEGER},
+      update_time = #{update_time,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+</mapper>

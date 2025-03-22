@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chen.mapper.extend.GoodsCollectionMapperExtend">
+
+	<resultMap id="nest_map"
+		type="com.chen.entity.extend.GoodsCollectionExtend">
+		<id column="id" jdbcType="INTEGER" property="id" />
+		<result column="goods_id" jdbcType="VARCHAR"
+			property="goods_id" />
+		<result column="user_id" jdbcType="VARCHAR" property="user_id" />
+		<result column="shop_id" jdbcType="VARCHAR" property="shop_id" />
+		<result column="goods_title" jdbcType="VARCHAR"
+			property="goods_title" />
+		<result column="sub_title" jdbcType="VARCHAR"
+			property="sub_title" />
+		<result column="add_price" jdbcType="VARCHAR"
+			property="add_price" />
+		<result column="cover_url" jdbcType="VARCHAR"
+			property="cover_url" />
+		<result column="create_time" jdbcType="TIMESTAMP"
+			property="create_time" />
+		<result column="create_timestamp" jdbcType="INTEGER"
+			property="create_timestamp" />
+			
+			
+	</resultMap>
+
+	<select id="selectByUser_id" resultMap="nest_map">
+		select
+		<include refid="Base_Column_List" />
+		from tb_goods_collection
+		where user_id = #{user_id}
+	</select>
+
+	<select id="existsCollection" resultType="java.lang.Integer">
+		select count(id)
+		from
+		tb_goods_collection
+		where user_id = #{user_id} and goods_id =
+		#{goods_id}
+	</select>
+
+	<select id="deleteCollection">
+		delete
+		from
+		tb_goods_collection
+		where user_id =
+		#{user_id} and goods_id =
+		#{goods_id}
+	</select>
+</mapper>

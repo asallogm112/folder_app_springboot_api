@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chen.mapper.extend.UserFollowingMapperExtend">
+
+    <select id="selectMyFollowingList" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        ,(select count(id) + 1 from tb_user_following where following_id =
+        #{user_id} and user_id = a.following_id) as following_status
+        from tb_user_following a
+        where user_id =
+        #{user_id,jdbcType=VARCHAR}
+    </select>
+
+    <select id="selectMyFollowersList" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        , (select count(id) + 1 from tb_user_following where following_id =
+        a.user_id and
+        user_id = #{user_id}) as following_status
+        from
+        tb_user_following a
+        where following_id = #{user_id,jdbcType=VARCHAR}
+    </select>
+
+
+    <select id="selectFollowingList" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        , (select id from tb_user_following where user_id =
+        #{user_id} and
+        following_id = a.following_id ) as
+        following_status
+        from
+        tb_user_following a
+        where user_id =
+        #{following_id,jdbcType=VARCHAR}
+    </select>
+
+    <select id="selectFollowersList" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        , (select count(id) from tb_user_following where user_id =
+        #{user_id,jdbcType=VARCHAR} and following_id = a.user_id ) as
+        following_status
+        from tb_user_following a
+        where following_id =
+        #{following_id,jdbcType=VARCHAR}
+    </select>
+
+    <select id="isFollowingHim" resultType="java.lang.Integer">
+        select
+        id
+        from
+        tb_user_following
+        where user_id = #{user_id,jdbcType=VARCHAR} and
+        following_id =
+        #{following_id,jdbcType=VARCHAR}
+    </select>
+
+
+    <select id="countMyFollowingList" resultType="java.lang.Integer">
+        select count(id)
+        from tb_user_following
+        where following_id = #{user_id,jdbcType=VARCHAR}
+    </select>
+
+    <select id="countMyFollowersList" resultType="java.lang.Integer">
+        select count(id)
+        from tb_user_following
+        where user_id = #{user_id,jdbcType=VARCHAR}
+    </select>
+</mapper>

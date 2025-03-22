@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chen.mapper.extend.SkuPriceMapperExtend">
+    <resultMap id="BaseResultMap" type="com.chen.entity.SkuPrice">
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="sku_price_id" jdbcType="VARCHAR"
+                property="sku_price_id"/>
+        <result column="goods_id" jdbcType="VARCHAR"
+                property="goods_id"/>
+        <result column="price" jdbcType="VARCHAR" property="price"/>
+        <result column="stock" jdbcType="VARCHAR" property="stock"/>
+        <result column="sku_combine" jdbcType="VARCHAR"
+                property="sku_combine"/>
+        <result column="create_time" jdbcType="TIMESTAMP"
+                property="create_time"/>
+        <result column="create_timestamp" jdbcType="INTEGER"
+                property="create_timestamp"/>
+        <result column="update_time" jdbcType="TIMESTAMP"
+                property="update_time"/>
+        <result column="update_timestamp" jdbcType="INTEGER"
+                property="update_timestamp"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+        id, sku_price_id, goods_id, price, stock, sku_combine, create_time,
+        create_timestamp,
+        update_time, update_timestamp
+    </sql>
+    <select id="selectByPrimaryKey"
+            parameterType="java.lang.Integer" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from tb_sku_price
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+    <delete id="deleteByPrimaryKey"
+            parameterType="java.lang.Integer">
+        delete from tb_sku_price
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+    <insert id="insert" parameterType="com.chen.entity.SkuPrice">
+        <selectKey keyProperty="id" order="AFTER"
+                   resultType="java.lang.Integer">
+            SELECT LAST_INSERT_ID()
+        </selectKey>
+        insert into tb_sku_price (sku_price_id, goods_id, price,
+        stock, sku_combine, create_time,
+        create_timestamp, update_time, update_timestamp
+        )
+        values (#{sku_price_id,jdbcType=VARCHAR}, #{goods_id,jdbcType=VARCHAR},
+        #{price,jdbcType=VARCHAR},
+        #{stock,jdbcType=VARCHAR}, #{sku_combine,jdbcType=VARCHAR}, #{create_time,jdbcType=TIMESTAMP},
+        #{create_timestamp,jdbcType=INTEGER},
+        #{update_time,jdbcType=TIMESTAMP},
+        #{update_timestamp,jdbcType=INTEGER}
+        )
+    </insert>
+    <insert id="insertSelective"
+            parameterType="com.chen.entity.SkuPrice">
+        <selectKey keyProperty="id" order="AFTER"
+                   resultType="java.lang.Integer">
+            SELECT LAST_INSERT_ID()
+        </selectKey>
+        insert into tb_sku_price
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="sku_price_id != null">
+                sku_price_id,
+            </if>
+            <if test="goods_id != null">
+                goods_id,
+            </if>
+            <if test="price != null">
+                price,
+            </if>
+            <if test="stock != null">
+                stock,
+            </if>
+            <if test="sku_combine != null">
+                sku_combine,
+            </if>
+            <if test="create_time != null">
+                create_time,
+            </if>
+            <if test="create_timestamp != null">
+                create_timestamp,
+            </if>
+            <if test="update_time != null">
+                update_time,
+            </if>
+            <if test="update_timestamp != null">
+                update_timestamp,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="sku_price_id != null">
+                #{sku_price_id,jdbcType=VARCHAR},
+            </if>
+            <if test="goods_id != null">
+                #{goods_id,jdbcType=VARCHAR},
+            </if>
+            <if test="price != null">
+                #{price,jdbcType=VARCHAR},
+            </if>
+            <if test="stock != null">
+                #{stock,jdbcType=VARCHAR},
+            </if>
+            <if test="sku_combine != null">
+                #{sku_combine,jdbcType=VARCHAR},
+            </if>
+            <if test="create_time != null">
+                #{create_time,jdbcType=TIMESTAMP},
+            </if>
+            <if test="create_timestamp != null">
+                #{create_timestamp,jdbcType=INTEGER},
+            </if>
+            <if test="update_time != null">
+                #{update_time,jdbcType=TIMESTAMP},
+            </if>
+            <if test="update_timestamp != null">
+                #{update_timestamp,jdbcType=INTEGER},
+            </if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective"
+            parameterType="com.chen.entity.SkuPrice">
+        update tb_sku_price
+        <set>
+            <if test="sku_price_id != null">
+                sku_price_id = #{sku_price_id,jdbcType=VARCHAR},
+            </if>
+            <if test="goods_id != null">
+                goods_id = #{goods_id,jdbcType=VARCHAR},
+            </if>
+            <if test="price != null">
+                price = #{price,jdbcType=VARCHAR},
+            </if>
+            <if test="stock != null">
+                stock = #{stock,jdbcType=VARCHAR},
+            </if>
+            <if test="sku_combine != null">
+                sku_combine = #{sku_combine,jdbcType=VARCHAR},
+            </if>
+            <if test="create_time != null">
+                create_time = #{create_time,jdbcType=TIMESTAMP},
+            </if>
+            <if test="create_timestamp != null">
+                create_timestamp = #{create_timestamp,jdbcType=INTEGER},
+            </if>
+            <if test="update_time != null">
+                update_time = #{update_time,jdbcType=TIMESTAMP},
+            </if>
+            <if test="update_timestamp != null">
+                update_timestamp = #{update_timestamp,jdbcType=INTEGER},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+    <update id="updateByPrimaryKey"
+            parameterType="com.chen.entity.SkuPrice">
+        update tb_sku_price
+        set sku_price_id = #{sku_price_id,jdbcType=VARCHAR},
+        goods_id = #{goods_id,jdbcType=VARCHAR},
+        price = #{price,jdbcType=VARCHAR},
+        stock = #{stock,jdbcType=VARCHAR},
+        sku_combine = #{sku_combine,jdbcType=VARCHAR},
+        create_time = #{create_time,jdbcType=TIMESTAMP},
+        create_timestamp = #{create_timestamp,jdbcType=INTEGER},
+        update_time = #{update_time,jdbcType=TIMESTAMP},
+        update_timestamp = #{update_timestamp,jdbcType=INTEGER}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

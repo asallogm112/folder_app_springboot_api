@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration
+  PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+
+	<properties>
+		<property name="username" value="root"/>
+		<property name="password" value="root"/>
+		<property name="driver" value="com.mysql.cj.jdbc.Driver"/>
+		<property name="url" value="jdbc:mysql://localhost:3306/db_web"/>
+
+	</properties>
+
+	<settings>
+		<setting name="useGeneratedKeys" value="true" />
+		<!-- 驼峰命名法 -->
+		<setting name="mapUnderscoreToCamelCase" value="false" />
+		<!-- 打印SQL语句	 LOG4J2 , STDOUT_LOGGING , SLF4J , NO_LOGGING-->
+		<setting name="logImpl" value="STDOUT_LOGGING" />
+		<!--显示的开启全局缓存-->
+		<setting name="cacheEnabled" value="true"/>
+	</settings>
+
+<!--	<environments default="dev">-->
+<!--		<environment id="dev">-->
+<!--			<dataSource type="pooled">-->
+<!--				<property name="driver" value="${driver}"/>-->
+<!--				<property name="url" value="${url}"/>-->
+<!--				<property name="username" value="${username:root}"/>-->
+<!--				<property name="password" value="${password}"/>-->
+<!--			</dataSource>-->
+<!--		</environment>-->
+<!--	</environments>-->
+
+</configuration>

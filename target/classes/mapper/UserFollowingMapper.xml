@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chen.mapper.extend.UserFollowingMapperExtend">
+  <resultMap id="BaseResultMap" type="com.chen.entity.extend.UserFollowingExtend">
+    <id column="id" jdbcType="INTEGER" property="id" />
+    <result column="user_id" jdbcType="VARCHAR" property="user_id" />
+    <result column="following_id" jdbcType="VARCHAR" property="following_id" />
+    <result column="following_status" jdbcType="INTEGER" property="following_status" />
+    <result column="fans_count" jdbcType="INTEGER" property="fans_count" />
+    <result column="moments_count" jdbcType="INTEGER" property="moments_count" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="create_time" />
+    <result column="create_timestamp" jdbcType="INTEGER" property="create_timestamp" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, user_id, following_id, following_status, fans_count, moments_count, create_time, 
+    create_timestamp
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from tb_user_following
+    where id = #{id,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from tb_user_following
+    where id = #{id,jdbcType=INTEGER}
+  </delete>
+  <insert id="insert" parameterType="com.chen.entity.UserFollowing">
+    <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Integer">
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into tb_user_following (user_id, following_id, following_status, 
+      fans_count, moments_count, create_time, 
+      create_timestamp)
+    values (#{user_id,jdbcType=VARCHAR}, #{following_id,jdbcType=VARCHAR}, #{following_status,jdbcType=INTEGER}, 
+      #{fans_count,jdbcType=INTEGER}, #{moments_count,jdbcType=INTEGER}, #{create_time,jdbcType=TIMESTAMP}, 
+      #{create_timestamp,jdbcType=INTEGER})
+  </insert>
+  <insert id="insertSelective" parameterType="com.chen.entity.UserFollowing">
+    <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Integer">
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into tb_user_following
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="user_id != null">
+        user_id,
+      </if>
+      <if test="following_id != null">
+        following_id,
+      </if>
+      <if test="following_status != null">
+        following_status,
+      </if>
+      <if test="fans_count != null">
+        fans_count,
+      </if>
+      <if test="moments_count != null">
+        moments_count,
+      </if>
+      <if test="create_time != null">
+        create_time,
+      </if>
+      <if test="create_timestamp != null">
+        create_timestamp,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="user_id != null">
+        #{user_id,jdbcType=VARCHAR},
+      </if>
+      <if test="following_id != null">
+        #{following_id,jdbcType=VARCHAR},
+      </if>
+      <if test="following_status != null">
+        #{following_status,jdbcType=INTEGER},
+      </if>
+      <if test="fans_count != null">
+        #{fans_count,jdbcType=INTEGER},
+      </if>
+      <if test="moments_count != null">
+        #{moments_count,jdbcType=INTEGER},
+      </if>
+      <if test="create_time != null">
+        #{create_time,jdbcType=TIMESTAMP},
+      </if>
+      <if test="create_timestamp != null">
+        #{create_timestamp,jdbcType=INTEGER},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chen.entity.UserFollowing">
+    update tb_user_following
+    <set>
+      <if test="user_id != null">
+        user_id = #{user_id,jdbcType=VARCHAR},
+      </if>
+      <if test="following_id != null">
+        following_id = #{following_id,jdbcType=VARCHAR},
+      </if>
+      <if test="following_status != null">
+        following_status = #{following_status,jdbcType=INTEGER},
+      </if>
+      <if test="fans_count != null">
+        fans_count = #{fans_count,jdbcType=INTEGER},
+      </if>
+      <if test="moments_count != null">
+        moments_count = #{moments_count,jdbcType=INTEGER},
+      </if>
+      <if test="create_time != null">
+        create_time = #{create_time,jdbcType=TIMESTAMP},
+      </if>
+      <if test="create_timestamp != null">
+        create_timestamp = #{create_timestamp,jdbcType=INTEGER},
+      </if>
+    </set>
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chen.entity.UserFollowing">
+    update tb_user_following
+    set user_id = #{user_id,jdbcType=VARCHAR},
+      following_id = #{following_id,jdbcType=VARCHAR},
+      following_status = #{following_status,jdbcType=INTEGER},
+      fans_count = #{fans_count,jdbcType=INTEGER},
+      moments_count = #{moments_count,jdbcType=INTEGER},
+      create_time = #{create_time,jdbcType=TIMESTAMP},
+      create_timestamp = #{create_timestamp,jdbcType=INTEGER}
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+</mapper>

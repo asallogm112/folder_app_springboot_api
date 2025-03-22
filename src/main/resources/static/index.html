@@ -1,0 +1,101 @@
+<!--<ul>-->
+<!--    <li th:each="imageName : ${imageNames}">-->
+<!--        <a th:href="@{'/images/' + ${imageName}}">-->
+<!--            <img th:src="${imageName}" style="width:100px;height:100px">-->
+<!--        </a>-->
+
+<!--    </li>-->
+<!--</ul>-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品列表</title>
+    <style>
+        /* 响应式布局 */
+        @media (max-width: 600px) {
+            .product-card {
+                width: 100%;
+                display: block;
+            }
+        }
+
+        /* 商品卡样式 */
+        .product-card {
+            width: 300px;
+            margin: 10px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+            float: left;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: auto;
+        }
+
+        .product-card h2 {
+            margin-top: 0;
+            font-size: 24px;
+        }
+
+        .product-card p {
+            margin: 10px 0;
+            font-size: 16px;
+        }
+
+        .product-card button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 10px 0;
+            cursor: pointer;
+        }
+
+        .ppp {
+              display: flex;
+              justify-content: flex-start;
+          }
+
+          .price {
+              color: red;
+              text-align: center;
+            }
+
+    </style>
+</head>
+<body>
+<div class="product-card">
+    <img src="aa.jpeg" alt="Product">
+    <h2>Product 1</h2>
+    <p>Description of product 1.</p>
+    <button>Add to cart</button>
+</div>
+
+<div class="product-card">
+    <img src="aa.jpeg" alt="Product">
+    <h2>Product 2</h2>
+    <p>Description of product 2.</p>
+    <button>Add to cart</button>
+</div>
+
+<div class="product-card">
+    <img src="aa.jpeg" alt="Product">
+    <div class="ppp">
+        <h3>商品名称22</h3>
+        <span class="price">$9.99</span>
+    </div>
+
+    <p>Description of product 3.</p>
+    <button>Add to cart</button>
+</div>
+</body>
+</html>

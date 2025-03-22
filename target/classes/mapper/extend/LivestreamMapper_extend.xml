@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chen.mapper.extend.LivestreamMapperExtend">
+
+  <select id="selectList"  resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from tb_livestream
+    where id = #{id,jdbcType=INTEGER}
+  </select>
+
+  <select id="selectInHour" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from tb_livestream
+    where id = #{id,jdbcType=INTEGER}
+  </select>
+
+  <select id="selectRecommend" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from tb_livestream
+    where is_recommend = 1 and is_living = 1
+  </select>
+
+<!--  <delete id="delete" parameterType="java.lang.Integer">-->
+<!--    delete from tb_livestream-->
+<!--    where id = #{id,jdbcType=INTEGER}-->
+<!--  </delete>-->
+
+  <update id="update_unpublish" parameterType="com.chen.entity.Livestream">
+    update tb_livestream
+    set is_living = 0
+    where server_id = #{server_id} and app = #{app} and stream = #{stream}
+  </update>
+</mapper>

@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chen.mapper.extend.ShopBulletinMapperExtend">
+  <resultMap id="BaseResultMap" type="com.chen.entity.extend.ShopBulletinExtend">
+    <id column="id" jdbcType="INTEGER" property="id" />
+    <result column="bulletin_id" jdbcType="VARCHAR" property="bulletin_id" />
+    <result column="shop_id" jdbcType="VARCHAR" property="shop_id" />
+    <result column="led_text" jdbcType="VARCHAR" property="led_text" />
+    <result column="led_text_color" jdbcType="VARCHAR" property="led_text_color" />
+    <result column="led_direction" jdbcType="VARCHAR" property="led_direction" />
+    <result column="cover_id" jdbcType="VARCHAR" property="cover_id" />
+    <result column="image_id" jdbcType="VARCHAR" property="image_id" />
+    <result column="video_id" jdbcType="VARCHAR" property="video_id" />
+    <result column="h5_url" jdbcType="VARCHAR" property="h5_url" />
+    <result column="content" jdbcType="VARCHAR" property="content" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="create_time" />
+    <result column="create_timestamp" jdbcType="INTEGER" property="create_timestamp" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, bulletin_id, shop_id, led_text, led_text_color, led_direction, cover_id, image_id, 
+    video_id, h5_url, content, create_time, create_timestamp
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from tb_shop_bulletin
+    where id = #{id,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from tb_shop_bulletin
+    where id = #{id,jdbcType=INTEGER}
+  </delete>
+  <insert id="insert" parameterType="com.chen.entity.ShopBulletin">
+    <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Integer">
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into tb_shop_bulletin (bulletin_id, shop_id, led_text, 
+      led_text_color, led_direction, cover_id, 
+      image_id, video_id, h5_url, 
+      content, create_time, create_timestamp
+      )
+    values (#{bulletin_id,jdbcType=VARCHAR}, #{shop_id,jdbcType=VARCHAR}, #{led_text,jdbcType=VARCHAR}, 
+      #{led_text_color,jdbcType=VARCHAR}, #{led_direction,jdbcType=VARCHAR}, #{cover_id,jdbcType=VARCHAR}, 
+      #{image_id,jdbcType=VARCHAR}, #{video_id,jdbcType=VARCHAR}, #{h5_url,jdbcType=VARCHAR}, 
+      #{content,jdbcType=VARCHAR}, #{create_time,jdbcType=TIMESTAMP}, #{create_timestamp,jdbcType=INTEGER}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.chen.entity.ShopBulletin">
+    <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Integer">
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into tb_shop_bulletin
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="bulletin_id != null">
+        bulletin_id,
+      </if>
+      <if test="shop_id != null">
+        shop_id,
+      </if>
+      <if test="led_text != null">
+        led_text,
+      </if>
+      <if test="led_text_color != null">
+        led_text_color,
+      </if>
+      <if test="led_direction != null">
+        led_direction,
+      </if>
+      <if test="cover_id != null">
+        cover_id,
+      </if>
+      <if test="image_id != null">
+        image_id,
+      </if>
+      <if test="video_id != null">
+        video_id,
+      </if>
+      <if test="h5_url != null">
+        h5_url,
+      </if>
+      <if test="content != null">
+        content,
+      </if>
+      <if test="create_time != null">
+        create_time,
+      </if>
+      <if test="create_timestamp != null">
+        create_timestamp,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="bulletin_id != null">
+        #{bulletin_id,jdbcType=VARCHAR},
+      </if>
+      <if test="shop_id != null">
+        #{shop_id,jdbcType=VARCHAR},
+      </if>
+      <if test="led_text != null">
+        #{led_text,jdbcType=VARCHAR},
+      </if>
+      <if test="led_text_color != null">
+        #{led_text_color,jdbcType=VARCHAR},
+      </if>
+      <if test="led_direction != null">
+        #{led_direction,jdbcType=VARCHAR},
+      </if>
+      <if test="cover_id != null">
+        #{cover_id,jdbcType=VARCHAR},
+      </if>
+      <if test="image_id != null">
+        #{image_id,jdbcType=VARCHAR},
+      </if>
+      <if test="video_id != null">
+        #{video_id,jdbcType=VARCHAR},
+      </if>
+      <if test="h5_url != null">
+        #{h5_url,jdbcType=VARCHAR},
+      </if>
+      <if test="content != null">
+        #{content,jdbcType=VARCHAR},
+      </if>
+      <if test="create_time != null">
+        #{create_time,jdbcType=TIMESTAMP},
+      </if>
+      <if test="create_timestamp != null">
+        #{create_timestamp,jdbcType=INTEGER},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chen.entity.ShopBulletin">
+    update tb_shop_bulletin
+    <set>
+      <if test="bulletin_id != null">
+        bulletin_id = #{bulletin_id,jdbcType=VARCHAR},
+      </if>
+      <if test="shop_id != null">
+        shop_id = #{shop_id,jdbcType=VARCHAR},
+      </if>
+      <if test="led_text != null">
+        led_text = #{led_text,jdbcType=VARCHAR},
+      </if>
+      <if test="led_text_color != null">
+        led_text_color = #{led_text_color,jdbcType=VARCHAR},
+      </if>
+      <if test="led_direction != null">
+        led_direction = #{led_direction,jdbcType=VARCHAR},
+      </if>
+      <if test="cover_id != null">
+        cover_id = #{cover_id,jdbcType=VARCHAR},
+      </if>
+      <if test="image_id != null">
+        image_id = #{image_id,jdbcType=VARCHAR},
+      </if>
+      <if test="video_id != null">
+        video_id = #{video_id,jdbcType=VARCHAR},
+      </if>
+      <if test="h5_url != null">
+        h5_url = #{h5_url,jdbcType=VARCHAR},
+      </if>
+      <if test="content != null">
+        content = #{content,jdbcType=VARCHAR},
+      </if>
+      <if test="create_time != null">
+        create_time = #{create_time,jdbcType=TIMESTAMP},
+      </if>
+      <if test="create_timestamp != null">
+        create_timestamp = #{create_timestamp,jdbcType=INTEGER},
+      </if>
+    </set>
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chen.entity.ShopBulletin">
+    update tb_shop_bulletin
+    set bulletin_id = #{bulletin_id,jdbcType=VARCHAR},
+      shop_id = #{shop_id,jdbcType=VARCHAR},
+      led_text = #{led_text,jdbcType=VARCHAR},
+      led_text_color = #{led_text_color,jdbcType=VARCHAR},
+      led_direction = #{led_direction,jdbcType=VARCHAR},
+      cover_id = #{cover_id,jdbcType=VARCHAR},
+      image_id = #{image_id,jdbcType=VARCHAR},
+      video_id = #{video_id,jdbcType=VARCHAR},
+      h5_url = #{h5_url,jdbcType=VARCHAR},
+      content = #{content,jdbcType=VARCHAR},
+      create_time = #{create_time,jdbcType=TIMESTAMP},
+      create_timestamp = #{create_timestamp,jdbcType=INTEGER}
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+</mapper>

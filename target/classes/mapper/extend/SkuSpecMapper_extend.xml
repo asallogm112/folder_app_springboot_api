@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chen.mapper.extend.SkuSpecMapperExtend">
+
+    <resultMap id="nest_map"
+               type="com.chen.entity.extend.SkuSpecExtend">
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="goods_id" jdbcType="VARCHAR"
+                property="goods_id"/>
+        <result column="title" jdbcType="VARCHAR" property="title"/>
+        <result column="is_sku_section" jdbcType="INTEGER"
+                property="is_sku_section"/>
+        <result column="belong_to" jdbcType="VARCHAR"
+                property="belong_to"/>
+        <result column="image_id" jdbcType="VARCHAR"
+                property="image_id"/>
+        <result column="sort_weight" jdbcType="INTEGER" property="sort_weight"/>
+        <result column="create_time" jdbcType="TIMESTAMP"
+                property="create_time"/>
+        <result column="update_time" jdbcType="TIMESTAMP"
+                property="update_time"/>
+
+        <collection property="sku_item_list"
+                    javaType="java.util.ArrayList" ofType="com.chen.entity.SkuSpec"
+                    column="a.title">
+
+            <id column="item_id" jdbcType="INTEGER" property="id"/>
+            <result column="item_goods_id" jdbcType="VARCHAR"
+                    property="goods_id"/>
+            <result column="item_title" jdbcType="VARCHAR" property="title"/>
+            <result column="item_image_id" jdbcType="VARCHAR"
+                    property="image_id"/>
+            <result column="item_belong_to" jdbcType="VARCHAR"
+                    property="belong_to"/>
+
+        </collection>
+    </resultMap>
+
+    <select id="selectByGoods_id" resultMap="nest_map">
+        select
+        a.id, a.goods_id,a.title, a.belong_to, a.is_sku_section, b.id item_id, b.goods_id item_goods_id, b.title item_title, b.image_id item_image_id, b.belong_to item_belong_to
+        from
+        tb_sku_spec a , tb_sku_spec b where
+        b.belong_to =
+        a.title and
+        a.goods_id = #{goods_id} and b.goods_id =
+        #{goods_id} order by a.sort_weight asc;
+    </select>
+
+    <!-- <select id="selectByGoods_id" resultMap="nest_map"> select * from tb_sku_spec
+        a right join tb_sku_spec b on b.belong_to = a.title and a.goods_id = #{goods_id}
+        and b.goods_id = #{goods_id}; </select> -->
+
+
+    <insert id="insertBatch">
+
+        insert into tb_sku_spec (goods_id, title, image_id, belong_to,
+        is_sku_section, sort_weight) values
+
+        <foreach collection="list" item="item" separator=",">
+
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                #{item.goods_id,jdbcType=VARCHAR},
+                #{item.title,jdbcType=VARCHAR},
+                #{item.image_id,jdbcType=VARCHAR},
+                #{item.belong_to,jdbcType=VARCHAR},
+                #{item.is_sku_section,jdbcType=VARCHAR},
+                #{item.sort_weight,jdbcType=INTEGER}
+            </trim>
+        </foreach>
+    </insert>
+
+    <delete id="deleteByGoods_id" >
+
+        delete from tb_sku_spec where goods_id = #{goods_id}
+
+    </delete>
+</mapper>
